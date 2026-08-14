@@ -1,6 +1,7 @@
 //@version=6
 indicator("Financial Data", overlay = true, format = format.volume, precision = 2)
 
+// Settings menu
 show_eps_pe_table = input.bool(true, "Show EPS & P/E Table")
 TOTAL_NUMBER_OF_COLUMNS = show_eps_pe_table ? 5 : 2
 
@@ -44,6 +45,9 @@ PEG_GOOD = 1
 PEG_ALERT = 0
 
 DIVIDEND_GOOD = 0
+
+DIVIDEND_PAYOUT_RATIO_GOOD = 60
+DIVIDEND_PAYOUT_RATIO_ALERT = 70
 
 GROSS_MARGIN_ALERT = 0
 GROSS_MARGIN_GOOD = 30
@@ -340,6 +344,21 @@ getDividendColor(value) =>
 stringName_dividend = "DIVIDEND"
 stringValue_dividend = str.tostring(truncate(dividend)) + "%"
 
+// DIVIDEN PAYOUT RATIO
+dividendPayoutRatio = request.financial(syminfo.tickerid, "DIVIDEND_PAYOUT_RATIO", "TTM")
+getDividendPayoutRatioColor(value) =>
+    color color = COLOR_NEUTRAL
+    if not na(value)
+        if(value <= DIVIDEND_PAYOUT_RATIO_GOOD)
+            color := COLOR_GOOD
+        else if(value <= DIVIDEND_PAYOUT_RATIO_ALERT)
+            color := COLOR_WARNING
+        else
+            color := COLOR_ALERT
+    color
+stringName_dividendPayoutRatio = "DIV. PAYOUT ratio"
+stringValue_dividendPayoutRatio = str.tostring(truncate(dividendPayoutRatio)) + "%"
+
 // GROSS MARGIN
 grossMargin = request.financial(syminfo.tickerid, "GROSS_MARGIN", "TTM")
 getGrossMarginColor(value) =>
@@ -463,6 +482,7 @@ f_add(stringName_PB, stringValue_PB, getPriceBookRatioColor(PriceBookRatio))
 f_add(stringName_DE, stringValue_DE, getDeRatioColor(DE))
 f_add(stringName_PEG, stringValue_PEG, getPegRatioColor(PEG))
 f_add(stringName_dividend, stringValue_dividend, getDividendColor(dividend))
+f_add(stringName_dividendPayoutRatio, stringValue_dividendPayoutRatio, getDividendPayoutRatioColor(dividendPayoutRatio))
 f_add(stringName_grossMargin, stringValue_grossMargin, getGrossMarginColor(grossMargin))
 f_add(stringName_netMargin, stringValue_netMargin, getNetMarginColor(netMargin))
 f_add(stringName_cashFlow, stringValue_cashFlow, getCashFlowColor(cashFlow))
@@ -472,7 +492,7 @@ f_add(stringName_ROA, stringValue_ROA, getRoaColor(ROA))
 f_add(stringName_ROE, stringValue_ROE, getRoeColor(ROE))
 f_add(stringName_ROIC, stringValue_ROIC, getRoicColor(ROIC))
 
-NUMBER_OF_IDS  = 15
+NUMBER_OF_IDS  = 16
 NUMBER_OF_TABLE_TITLES = 2
 TOTAL_NUMBER_OF_ROWS = NUMBER_OF_TABLE_TITLES + NUMBER_OF_IDS
 
