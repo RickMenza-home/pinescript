@@ -356,7 +356,7 @@ getDividendPayoutRatioColor(value) =>
         else
             color := COLOR_ALERT
     color
-stringName_dividendPayoutRatio = "DIV. PAYOUT ratio"
+stringName_dividendPayoutRatio = "DIV. PAYOUT"
 stringValue_dividendPayoutRatio = str.tostring(truncate(dividendPayoutRatio)) + "%"
 
 // GROSS MARGIN
